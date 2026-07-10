@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+# DWA Planner configuration
+
+from rosparam_handler.parameter_generator_catkin import *
+
+from trajectory_generator import add_trajectory_generator_params
+
+gen = ParameterGenerator()
+###################################
+# trajectory generator parameters #
+###################################
+add_trajectory_generator_params(gen)
+
+exit(gen.generate("palp_trajectory_planning", "palp_trajectory_planning", "TrajectoryGenerator"))

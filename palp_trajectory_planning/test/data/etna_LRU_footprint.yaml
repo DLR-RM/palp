@@ -1,0 +1,4 @@
+# LRU dimenstions are length 1.1m by width 0.74m (with wheels alligned to body)
+# In etna map, with resolution 0.05m, this gives the numbers below (only for visualizations)
+footprint: "[[10.1, -6.8], [10.1, 6.8], [-10.1, 6.8], [-10.1, -6.8]]"
+pan_tilt_footprint: "[[1.5, -2.5], [1.5, 2.5], [-1.5, 2.5], [-1.5, -2.5]]"

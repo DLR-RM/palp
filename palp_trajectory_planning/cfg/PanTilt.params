@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+# Pan-Tilt configuration
+
+from rosparam_handler.parameter_generator_catkin import *
+
+from pan_tilt import add_pan_tilt_params
+
+gen = ParameterGenerator()
+
+########################
+# Pan-Tilt parameters #
+#######################
+add_pan_tilt_params(gen)
+
+exit(gen.generate("palp_trajectory_planning", "palp_trajectory_planning", "PanTilt"))

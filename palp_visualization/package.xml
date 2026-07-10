@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>palp_visualization</name>
+  <version>0.1.0</version>
+  <description>
+    Visualization and plotting utilities for palp_trajectory_planning in the
+    spirit of plot-driven development. Reads the bagfiles and cost maps that
+    the palp_trajectory_planning tests produce and renders them into plots
+    that let a researcher visually verify the planner's behavior.
+  </description>
+  <maintainer email="moritz.kuhne@dlr.de">Moritz Kuhne</maintainer>
+  <author email="moritz.kuhne@dlr.de">Moritz Kuhne</author>
+  <license>BSD-3-Clause</license>
+  <url>https://github.com/DLR-RM/palp</url>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <!-- The tests visualize bagfiles produced by the palp_trajectory_planning
+       tests; the dependency also guarantees that package is built (and its
+       tests are run) first. -->
+  <exec_depend>palp_trajectory_planning</exec_depend>
+
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>grid_map_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>python3-matplotlib</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-scipy</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>rmc_control_msgs</exec_depend>
+  <exec_depend>rosbag</exec_depend>
+  <depend>rospy</depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>tf</exec_depend>
+  <exec_depend>tf2_geometry_msgs</exec_depend>
+  <exec_depend>trajectory_msgs</exec_depend>
+
+  <test_depend>rosunit</test_depend>
+
+  <export>
+    <architecture_independent/>
+  </export>
+</package>

@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>rmc_local_mapping</name>
+  <version>0.1.0</version>
+  <description>
+    Header-only definitions of the floating point cost values used in local
+    cost maps (NO_INFORMATION, LETHAL_OBSTACLE, INSCRIBED_INFLATED_OBSTACLE and
+    the predicates to test for them).
+
+    Like a message definition, this header is the contract between the
+    producers of local cost maps (local mapping) and their consumers (e.g. the
+    palp trajectory planner). It is a vendored subset of the DLR-internal
+    rmc_local_mapping package, kept under its original name and namespace.
+  </description>
+  <maintainer email="moritz.kuhne@dlr.de">Moritz Kuhne</maintainer>
+  <author email="moritz.kuhne@dlr.de">Moritz Kuhne</author>
+  <license>BSD-3-Clause</license>
+  <url>https://github.com/DLR-RM/palp</url>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <export>
+    <architecture_independent/>
+  </export>
+</package>

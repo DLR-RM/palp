@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+# LatchedStopRotateController configuration
+
+from rosparam_handler.parameter_generator_catkin import *
+
+from latched_stop_rotate_controller import add_latched_stop_rotate_controller_params
+
+gen = ParameterGenerator()
+
+##################################
+# latched stop rotate controller #
+##################################
+add_latched_stop_rotate_controller_params(gen)
+
+exit(gen.generate("palp_trajectory_planning", "palp_trajectory_planning", "LatchedStopRotateController"))

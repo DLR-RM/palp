@@ -1,0 +1,16 @@
+#!/usr/bin/env python3
+# Full Body Trajectory Generator configuration
+
+from rosparam_handler.parameter_generator_catkin import *
+
+from full_body_trajectory_generator import add_full_body_trajectory_generator_params
+from pan_tilt import add_pan_tilt_params
+
+gen = ParameterGenerator()
+###################################
+# trajectory generator parameters #
+###################################
+add_full_body_trajectory_generator_params(gen)
+add_pan_tilt_params(gen)
+
+exit(gen.generate("palp_trajectory_planning", "palp_trajectory_planning", "FullBodyTrajectoryGenerator"))

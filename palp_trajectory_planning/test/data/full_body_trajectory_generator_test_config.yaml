@@ -1,0 +1,12 @@
+pan_max: 100.0
+max_vel_pan: 0.1
+acc_lim_pan: 0.078
+tilt_max: 1.0
+tilt_min: -1.0
+max_vel_tilt: 0.0
+acc_lim_tilt: 0.0
+pan_vel_samples: 5
+tilt_vel_samples: 1
+repect_perception_cost_for_planning: true
+insert_zero_velocity_sample: false
+

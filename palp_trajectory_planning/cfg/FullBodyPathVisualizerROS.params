@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+# FullBodyPathVisualizerROS configuration
+
+from rosparam_handler.parameter_generator_catkin import *
+
+from full_body_trajectory_visualizer import add_full_body_trajectory_visualizer_params
+from tf_lookup import add_generic_tf_lookup_params
+
+gen = ParameterGenerator()
+
+gen.add("marker_publishing_rate", description="",
+        paramtype="double", default=1.0, configurable=True)
+
+gen.add("full_body_path_from_tf_lookup_rate", description="",
+        paramtype="double", default=0.1, configurable=True)
+
+gen.add("visualize_body_markers_distance", description="",
+        paramtype="double", default=0.1, configurable=True)
+
+gen.add("visualize_camera_markers_distance", description="",
+        paramtype="double", default=1.0, configurable=True)
+
+gen.add("marker_color", description="A vector of length 4 (RGBA)",
+        paramtype="std::vector<double>", default=[1.0, 0.0, 1.0, 1.0])
+
+####################################
+# trajectory visualizer parameters #
+####################################
+add_full_body_trajectory_visualizer_params(gen)
+
+#########################
+# tf look-up parameters #
+#########################
+add_generic_tf_lookup_params(gen)
+
+exit(gen.generate("palp_trajectory_planning", "palp_trajectory_planning", "FullBodyPathVisualizerROS"))

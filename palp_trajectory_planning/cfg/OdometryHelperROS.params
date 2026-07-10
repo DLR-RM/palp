@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+# DWA Planner configuration
+
+from rosparam_handler.parameter_generator_catkin import *
+
+from odometry_helper_ros import add_odometry_helper_ros_params
+from tf_lookup import add_generic_tf_lookup_params
+
+gen = ParameterGenerator()
+
+################################
+# OdometryHelperROS parameters #
+################################
+add_odometry_helper_ros_params(gen)
+
+#########################
+# tf look-up parameters #
+#########################
+add_generic_tf_lookup_params(gen)
+
+exit(gen.generate("palp_trajectory_planning", "palp_trajectory_planning", "OdometryHelperROS"))

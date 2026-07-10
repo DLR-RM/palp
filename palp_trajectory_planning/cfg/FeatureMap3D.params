@@ -1,0 +1,16 @@
+#!/usr/bin/env python3
+# FeatureMap3D configuration
+
+from rosparam_handler.parameter_generator_catkin import *
+
+from feature_map_3D import add_feature_map_3D_params
+
+
+gen = ParameterGenerator()
+
+###########################
+# FeatureMap3D parameters #
+###########################
+add_feature_map_3D_params(gen)
+
+exit(gen.generate("palp_trajectory_planning", "palp_trajectory_planning", "FeatureMap3D"))

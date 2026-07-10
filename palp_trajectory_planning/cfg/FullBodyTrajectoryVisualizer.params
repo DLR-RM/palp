@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+# Full Body Trajectory Visualizer configuration
+
+from rosparam_handler.parameter_generator_catkin import *
+
+from full_body_trajectory_visualizer import add_full_body_trajectory_visualizer_params
+
+gen = ParameterGenerator()
+####################################
+# trajectory visualizer parameters #
+####################################
+add_full_body_trajectory_visualizer_params(gen)
+
+exit(gen.generate("palp_trajectory_planning", "palp_trajectory_planning", "FullBodyTrajectoryVisualizer"))

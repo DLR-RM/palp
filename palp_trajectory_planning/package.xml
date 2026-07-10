@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>palp_trajectory_planning</name>
+  <version>0.1.0</version>
+  <description>
+    Perception-aware full body trajectory planning for ground based robots
+    with an independently actuated camera, including local path planning and
+    trajectory generation.
+  </description>
+  <maintainer email="moritz.kuhne@dlr.de">Moritz Kuhne</maintainer>
+  <author email="moritz.kuhne@dlr.de">Moritz Kuhne</author>
+  <license>BSD-3-Clause</license>
+  <url>https://github.com/DLR-RM/palp</url>
+  <buildtool_depend>catkin</buildtool_depend>
+  <!-- Dependencies needed for compiling and executing -->
+  <build_depend>message_generation</build_depend>
+  <exec_depend>message_runtime</exec_depend>
+  <depend>actionlib</depend>
+  <depend>angles</depend>
+  <depend>dynamic_reconfigure</depend>
+  <depend>geometry_msgs</depend>
+  <depend>grid_map_ros</depend>
+  <depend>nav_msgs</depend>
+  <depend>octomap_msgs</depend>
+  <depend>octomap_ros</depend>
+  <depend>pcl_conversions</depend>
+  <depend>pcl_ros</depend>
+  <depend>rmc_control_msgs</depend>
+  <depend>rmc_local_mapping</depend>
+  <depend>roscpp</depend>
+  <depend>rosparam_handler</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>trajectory_msgs</depend>
+  <depend>tf</depend>
+  <depend>tf2</depend>
+  <depend>tf2_geometry_msgs</depend>
+  <depend>tf2_ros</depend>
+  <depend>visualization_msgs</depend>
+  <!-- Dependencies needed for testing -->
+  <test_depend>rosbag</test_depend>
+  <test_depend>rosunit</test_depend>
+</package>

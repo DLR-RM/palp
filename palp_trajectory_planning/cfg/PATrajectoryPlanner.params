@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+# PATrajectoryPlanner configuration
+
+from rosparam_handler.parameter_generator_catkin import *
+
+from dwa_planner import add_dwa_planner_params
+from full_body_trajectory_generator import add_full_body_trajectory_generator_params
+from trajectory_generator import add_trajectory_generator_params
+from pan_tilt import add_pan_tilt_params
+
+gen = ParameterGenerator()
+
+####################################
+# DWA and local planner parameters #
+####################################
+add_dwa_planner_params(gen)
+add_trajectory_generator_params(gen)
+
+#############################################
+# full body trajectory generator parameters #
+#############################################
+add_full_body_trajectory_generator_params(gen)
+
+#######################
+# Pan-Tilt parameters #
+#######################
+add_pan_tilt_params(gen)
+
+exit(gen.generate("palp_trajectory_planning", "palp_trajectory_planning", "PATrajectoryPlanner"))

@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+# PATrajectoryPlanner configuration
+
+from rosparam_handler.parameter_generator_catkin import *
+
+from dwa_planner import add_dwa_planner_params
+from feature_map_3D import add_feature_map_3D_params
+from full_body_trajectory_generator import add_full_body_trajectory_generator_params
+from full_body_trajectory_visualizer import add_full_body_trajectory_visualizer_params
+from latched_stop_rotate_controller import add_latched_stop_rotate_controller_params
+from odometry_helper_ros import add_odometry_helper_ros_params
+from pan_tilt import add_pan_tilt_params
+from robot_geometry import add_robot_geometry_params
+from tf_lookup import add_generic_tf_lookup_params
+from trajectory_generator import add_trajectory_generator_params
+
+
+gen = ParameterGenerator()
+
+#########################################
+# runtime trajectory planner parameters #
+#########################################
+gen.add("use_trajectory_generation_frequency",
+        description="If true, run with trajectory_generation_frequency, otherwise as fast as possible. "
+                    "Useful for tweaking parameters and check maximum possible rate.",
+        paramtype="bool", default=True, configurable=True)
+
+gen.add("assume_car_like_motion", description="If we assume car-like motion (only motion in x and theta), we"
+                                              "set the estimated odometry in y to zero.",
+        paramtype="bool", default=False, configurable=True)
+
+gen.add("velocity_command_lp_alpha", description="Low pass filter constant for the commanded velocities"
+                                                 "k_alpha * new + (1.0 - k_alpha) * previous",
+        paramtype="double", default=0.5, configurable=True)
+
+gen.add("xy_goal_tolerance", description="Within what maximum distance we consider the robot to be in goal",
+        paramtype="double", default=0.1, configurable=True)
+
+gen.add("invert_pan_command", description="Inverts the pan command.",
+        paramtype="bool", default=False, configurable=True)
+
+gen.add("invert_tilt_command", description="Inverts the pan command.",
+        paramtype="bool", default=False, configurable=True)
+
+####################################
+# DWA and local planner parameters #
+####################################
+add_dwa_planner_params(gen)
+add_trajectory_generator_params(gen)
+
+#############################################
+# full body trajectory generator parameters #
+#############################################
+add_full_body_trajectory_generator_params(gen)
+
+#######################
+# Pan-Tilt parameters #
+#######################
+add_pan_tilt_params(gen)
+
+##################################
+# odometry helper ros parameters #
+##################################
+add_odometry_helper_ros_params(gen)
+
+##################
+# robot geometry #
+##################
+add_robot_geometry_params(gen)
+
+###########################
+# FeatureMap3D parameters #
+###########################
+add_feature_map_3D_params(gen)
+
+##############################
+# FeatureMap3DROS parameters #
+##############################
+gen.add("max_feature_map_displacement", description="Move feature map when position to current position is larger than"
+                                                    "this value. Set to a negative value to disable this check.",
+        paramtype="double", default=1.0, configurable=True)
+
+####################################
+# trajectory visualizer parameters #
+####################################
+add_full_body_trajectory_visualizer_params(gen)
+
+#########################
+# tf look-up parameters #
+#########################
+add_generic_tf_lookup_params(gen)
+
+exit(gen.generate("palp_trajectory_planning", "palp_trajectory_planning", "PATrajectoryPlannerROS"))

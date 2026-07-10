@@ -1,0 +1,6 @@
+geometry_msgs/PoseStamped goal
+---
+bool success
+float32 final_distance_to_goal
+---
+float32 current_distance_to_goal

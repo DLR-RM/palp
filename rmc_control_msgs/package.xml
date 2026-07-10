@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>rmc_control_msgs</name>
+  <version>0.1.0</version>
+  <description>
+    Message and action definitions for commanding ground based robots with an
+    actuated pan/tilt camera unit.
+
+    This is a vendored subset of the DLR-internal rmc_control_msgs package,
+    reduced to the types consumed by palp. The package name and definition
+    files are kept unchanged (byte-identical) so that message type names and
+    MD5 sums stay compatible with previously recorded bagfiles.
+  </description>
+  <maintainer email="moritz.kuhne@dlr.de">Moritz Kuhne</maintainer>
+  <author email="moritz.kuhne@dlr.de">Moritz Kuhne</author>
+  <license>BSD-3-Clause</license>
+  <url>https://github.com/DLR-RM/palp</url>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <build_depend>message_generation</build_depend>
+  <exec_depend>message_runtime</exec_depend>
+
+  <depend>actionlib_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>trajectory_msgs</depend>
+
+  <export>
+    <architecture_independent/>
+  </export>
+</package>
